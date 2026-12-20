@@ -4,7 +4,7 @@ A Windows-native framework for offline LiDAR SLAM testing and evaluation, integr
 
 ## Download
 
-**[Download LiDAR-SLAM-Windows v1.0.0 (Windows x64)](https://github.com/wangziyang1997/LiDAR-SLAM-Windows/releases/download/v1.0.0/LiDAR-SLAM-Windows-v1.0.0-x64.zip)**
+**[Download LiDAR-SLAM-Windows v1.0.0 (Windows x64)](https://github.com/BubuRoboLab/LiDAR-SLAM-Windows/releases/download/v1.0.0/LiDAR-SLAM-Windows-v1.0.0-x64.zip)**
 
 The release package includes precompiled binaries, source files, offline dependencies and documentation.
 
@@ -13,11 +13,12 @@ The release package includes precompiled binaries, source files, offline depende
 - Native Windows x64 support
 - 14 integrated SLAM algorithms
 - No ROS or Ubuntu installation required
+- No manual compilation required
 - ROS1 bag data processing
 - Offline dependency installation
 - Single and batch algorithm execution
 - Interactive 3D point cloud visualization
-- Standardized trajectory export
+- Standardized trajectory export and comparison
 
 ## Supported Algorithms
 
@@ -43,7 +44,7 @@ The release package includes precompiled binaries, source files, offline depende
 
 Download and extract the release package.
 
-Double-click `setup.cmd` to install dependencies automatically.
+Double-click `setup.cmd` to create a virtual environment and install dependencies automatically.
 
 Open PowerShell in the project directory and check the available algorithms.
 
@@ -61,7 +62,14 @@ Generate a configuration file.
 .\slam.cmd inspect --bag data\my_run.bag --template config\local_my_run.yaml
 ```
 
-Edit the generated YAML file according to your sensor specifications, timestamps and extrinsic calibration.
+Edit the generated YAML file according to your sensor specifications, topic names, timestamp format and extrinsic calibration.
+
+Prepare and validate the dataset.
+
+```powershell
+.\slam.cmd prepare --config config\local_my_run.yaml
+.\slam.cmd validate processed\my_run
+```
 
 ### 3. Run SLAM
 
@@ -69,6 +77,12 @@ Run a single algorithm.
 
 ```powershell
 .\slam.cmd run --config config\local_my_run.yaml --algorithm fast_lio2
+```
+
+Run multiple algorithms.
+
+```powershell
+.\slam.cmd run --config config\local_my_run.yaml --algorithm fast_lio2 sr_lio voxel_slam
 ```
 
 Run all available algorithms.
@@ -90,19 +104,25 @@ The output includes:
 - Point cloud maps (.pcd)
 - Estimated trajectories (.tum)
 - Standardized trajectory data (.csv)
-- Interactive HTML visualization
+- Interactive 3D map visualization
+- HTML comparison reports
 - Algorithm execution logs
 
 ## Notes
 
-- Input data must contain compatible LiDAR point clouds with valid per-point timestamps.
-- LiDAR-inertial algorithms require IMU measurements and appropriate calibration.
-- Detailed instructions are included in the release package.
+- Input data must contain compatible LiDAR point clouds with valid per-point timestamps and ring information.
+- LiDAR-inertial algorithms require IMU measurements and appropriate extrinsic calibration.
+- A-LOAM supports LiDAR-only input.
+- Different algorithms may require different initialization conditions.
+- Detailed configuration instructions are included in the release package.
+- Additional source files and build scripts are provided in `sources.zip`.
 
 ## Acknowledgements
 
 This project provides independent Windows adaptations of existing open-source SLAM algorithms.
 
-All original algorithms remain subject to their respective licenses. Original authors and contributors are gratefully acknowledged.
+The main contributions include Windows compatibility, unified data preprocessing, algorithm integration, batch execution, trajectory standardization and result visualization.
 
-Source files, build scripts and third-party license notices are included in the release package.
+All original algorithms remain subject to their respective licenses. The original authors and contributors are gratefully acknowledged.
+
+Third-party license notices and source files are included in the release package.
